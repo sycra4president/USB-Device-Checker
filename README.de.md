@@ -1,6 +1,6 @@
 # USB-Prüfer (USB Vizsgáló)
 
-[Magyar](README.md) · [English](README.en.md) · **Deutsch**
+[English](README.md) · [Magyar](README.hu.md) · **Deutsch**
 
 Zeigt, was ein eingestecktes USB-Gerät wirklich tut, und stoppt ein Kabel, das sich heimlich als Tastatur ausgibt.
 
@@ -21,6 +21,8 @@ Eine verständliche Erklärung zum Weiterschicken: **[Spionagekabel: was das ist
 ## Was es kann
 
 ### 1. Kabelschutz
+
+> ⚠️ **Neu in 1.1 und noch experimentell.** Alle Tests mit simulierten Geräten waren erfolgreich, auf einem echten PC wurde er aber noch nicht bestätigt. Halte beim Einschalten eine Maus bereit und berichte in einem Issue, was du siehst.
 
 Eingeschaltet lässt Windows **eine neue Tastatur nur mit deiner Erlaubnis zu**. Meldet sich ein „Kabel“ plötzlich als Tastatur an, bleibt es gesperrt und das Programm fragt nach. Das hilft auch gegen ein schlafendes Kabel, das erst Wochen später aufwacht.
 

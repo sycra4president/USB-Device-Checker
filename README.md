@@ -1,86 +1,84 @@
-# USB Vizsgáló
+# USB Device Checker
 
-**Magyar** · [English](README.en.md) · [Deutsch](README.de.md)
+**English** · [Magyar](README.hu.md) · [Deutsch](README.de.md)
 
-Megmutatja, mit csinál valójában egy bedugott USB-eszköz, és megállítja a kábelt, ami titokban billentyűzetnek adja ki magát.
+Shows what a plugged-in USB device really does, and stops a cable that secretly pretends to be a keyboard.
 
-Windows 10 és 11 · telepíteni nem kell · nem használja az internetet · magyar, angol és német felület · készítette: **Sycra4President**
+Windows 10 and 11 · no installation · does not use the internet · Hungarian, English and German interface · made by **Sycra4President**
 
-> **Ez a program ingyenes. Ha pénzt kértek érte, átvertek.** Kérd vissza a pénzed, és nyiss egy Issue-t, hogy hol árulták.
+Inside the program it is called *USB Inspector* (English), *USB Vizsgáló* (Hungarian) and *USB-Prüfer* (German).
 
-![Új billentyűzet kér engedélyt](kepek/engedely-hu.png)
+> **This program is free. If you paid for it, you were scammed.** Ask for your money back and open an issue to say where it was sold.
 
-*A képek szimulált eszközökkel készültek.*
+![A new keyboard asks for permission](kepek/engedely-en.png)
 
-## Miért készült
+*The pictures were made with simulated devices.*
 
-Léteznek töltőkábelnek, egérnek vagy pendrive-nak látszó eszközök, amelyekben apró chip van. Billentyűzetnek adják ki magukat, és pár másodperc alatt parancsokat gépelnek be a nevedben. Aki nem hallott róluk, az nem is gyanakszik.
+## Why
 
-Közérthető leírás, amit bárkinek továbbküldhetsz: **[Okoskábelek: mi ez, és hogyan védekezz](docs/KABELEK.md)**
+There are devices that look like a charging cable, a mouse or a USB stick but contain a tiny chip. They present themselves as a keyboard and type commands in your name within seconds. People who have never heard of them do not suspect anything.
 
-## Két dolgot tud
+A plain explanation you can send to anyone: **[Smart cables: what they are and how to protect yourself](docs/CABLES.en.md)**
 
-### 1. Kábelvédelem
+## What it does
 
-Bekapcsolva a Windows **új billentyűzetet csak az engedélyeddel enged működni**. Ha egy „kábel” egyszer csak billentyűzetként jelentkezik be, letiltva marad, és a program rákérdez. Ez az alvó kábel ellen is véd, amelyik csak hetek múlva ébred fel.
+### 1. Cable protection
 
-- A mostani billentyűzeteid működnek tovább.
-- Új vonalkódolvasó, vezeték nélküli vevő vagy makrós egér is kérhet engedélyt, mert ezek is billentyűzetként jelentkeznek be.
-- Ugyanaz a billentyűzet másik USB-portban újnak számíthat. **Tarts kéznél egeret.**
-- A program ilyenkor a Windowszal együtt, a tálcán indul.
+> ⚠️ **New in 1.1 and still experimental.** It passed all tests with simulated devices, but it has not been confirmed on a real PC yet. Keep a mouse at hand when you switch it on, and please report what you see in an issue.
 
-**Próbáld ki bekapcsolás után:** dugj be egy tartalék billentyűzetet. Ha nem gépel, és megjelenik a kérdés, működik.
+When it is on, Windows **lets a new keyboard work only with your permission**. If a "cable" suddenly registers as a keyboard, it stays blocked and the program asks you. This also covers a dormant cable that wakes up weeks later.
 
-**Vészkijárat:** ha valami félresikerül, jobb gomb a `kabelvedelem-ki.bat` fájlon, majd „Futtatás rendszergazdaként”. Egérrel is végigvihető.
+- Your current keyboards keep working.
+- A new barcode scanner, wireless receiver or macro mouse may also ask, because they register as keyboards too.
+- The same keyboard in another USB port may count as new. **Keep a mouse at hand.**
+- The program then starts with Windows, in the tray.
 
-### 2. Eszközvizsgálat
+**Try it after switching it on:** plug in a spare keyboard. If it does not type and the question appears, protection works.
 
-1. Húzd ki a vizsgálandó eszközt, és indítsd el a programot.
-2. Válaszd ki, minek vetted, majd **Vizsgálat indítása**.
-3. Amikor szól, dugd be, és 30 másodpercig ne nyúlj hozzá. Utána, ha kéri, használd.
-4. Olvasd el az eredményt. Jelentésként el is mentheted.
+**Emergency exit:** if something goes wrong, right-click `kabelvedelem-ki.bat` and choose "Run as administrator". It can be done with a mouse alone.
 
-| Eredmény | Jelentése |
+### 2. Device test
+
+1. Unplug the device you want to test and start the program.
+2. Choose what you bought it as, then press **Start test**.
+3. Plug it in when told and do not touch it for 30 seconds. Then use it if asked.
+4. Read the result. You can save it as a report.
+
+| Result | Meaning |
 |---|---|
-| Zöld | A figyelés alatt nem láttam gyanúsat. |
-| Kék | Nincs gyanús jel, de olvasd el a megjegyzést. |
-| Sárga | Van, aminek érdemes utánanézni. |
-| Piros | Húzd ki. |
+| Green | Nothing suspicious seen while watching. |
+| Blue | No suspicious sign, but read the note. |
+| Yellow | Something is worth looking into. |
+| Red | Unplug it. |
 
-**Kábel soha nem kap zöldet**, ha nem jelentkezik be a gépnél: az alvó okoskábel pont úgy viselkedik, mint a rendes.
+**A cable that does not register with the PC never gets green:** a dormant smart cable behaves exactly like a normal one.
 
-![Kábel vizsgálata](kepek/kabel-hu.png)
+![Testing a cable](kepek/kabel-en.png)
 
-## Letöltés
+## What it checks
 
-A kész program a [Kiadások](../../releases) oldalon van, zipben. Mivel nincs digitálisan aláírva, a Windows figyelmeztethet rá. Ha nem bízol egy ismeretlen exében (jó szokás), fordítsd le magad:
+1. **Identity:** raw USB descriptors and the Windows device tree, including functions the device should not have.
+2. **Typing:** keystrokes are attributed per device (Raw Input). Anything typed in the hands-off phase, 8 keys within 240 ms, or Win+R / Win+X within 20 seconds of plugging in is flagged.
+3. **Transformation:** a different identity or different functions on the same port.
+4. **Processes:** programs started after plugging in, their signature and TCP connections.
+5. **Leftovers:** autostart, services, scheduled tasks, programs, drivers, DNS, proxy, hosts file and root certificates, before and after.
 
-- **Windowson:** futtasd a `fordit.bat` fájlt. A Windows beépített fordítóját használja, nem kell hozzá semmit telepíteni.
-- **Linuxon:** `REF=/ut/a/4.8-api ./build.sh`
+A detailed description of the rules and the code is in [docs/HOGYAN-MUKODIK.md](docs/HOGYAN-MUKODIK.md) (Hungarian only for now).
 
-## Hogyan működik
+## What it cannot see
 
-Részletesen: **[docs/HOGYAN-MUKODIK.md](docs/HOGYAN-MUKODIK.md)**, a korlátaival együtt.
+- A dormant cable during a test. Only cable protection helps against that.
+- Radio or SIM hardware inside the device, passive keyloggers, Thunderbolt memory access.
+- Keystrokes of devices that were already plugged in when the program started.
 
-## Adatvédelem
+## Download and build
 
-- Csak a program indulása után bedugott eszköz leütéseit nézi. A saját billentyűzetedét nem.
-- Ha billentyűzetet vizsgálsz, a használati szakaszban csak a leütések számát tárolja, a tartalmukat nem.
-- Semmit nem küld sehova. A jelentés oda kerül, ahová mented.
-- A mentett jelentésben benne van a géped neve, az eszköz sorozatszáma és az elindult programok elérési útja (ebben a felhasználóneved is lehet). **Mielőtt nyilvánosan megosztod, nézd át.**
+Ready-made zip: [Releases](../../releases). It is not digitally signed, so Windows may warn you. If you do not trust an unknown exe (a good habit), run `fordit.bat` on Windows. It builds the program with the compiler already included in Windows.
 
-## Hibát találtál?
+## Privacy
 
-Nyiss egy Issue-t. Írd meg, milyen eszközt vizsgáltál, mit írt ki a program, és mit vártál helyette.
+Nothing is sent anywhere. A saved report contains your PC's name, the device's serial number and program paths, which may include your user name. **Read it before sharing it in public.**
 
-## Licenc
+## License
 
-A forráskód nyilvános, a licenc [MIT + Commons Clause](LICENSE). Röviden:
-
-| Szabad | Tilos |
-|---|---|
-| ingyen használni, otthon és cégnél is | eladni a programot vagy az átírt változatát |
-| átírni, továbbfejleszteni | pénzt kérni olyan szolgáltatásért, ami lényegében ebből a programból áll |
-| ingyen továbbadni, a licenc szövegével együtt | a licencet és a szerző nevét kihagyni belőle |
-
-Jogilag az angol szöveg számít, ez csak összefoglaló. A program segítség, nem garancia. Mindenki a saját felelősségére használja.
+[MIT with Commons Clause](LICENSE): free to use (also inside a company), modify and share. **Selling it, or a service that essentially consists of it, is not allowed.** The source code is public, but this is not "open source" by the OSI definition. No warranty, use at your own risk.
